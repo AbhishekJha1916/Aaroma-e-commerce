@@ -3,14 +3,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, ShoppingBag, Menu, X } from "lucide-react";
-
-const cartCount = 0;
+import { ShoppingBag, Menu, X } from "lucide-react";
+import { useCart } from "@/components/CartProvider";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { cartCount } = useCart();
 
   const closeMenu = () => setMenuOpen(false);
+
+  const navLinks = [
+    { label: "Home", href: "/" },
+    { label: "Shop", href: "/collections" },
+    { label: "Our Story", href: "/about" },
+    { label: "Contact", href: "/contact" },
+  ];
 
   return (
     <header className="relative z-50 border-b border-border bg-background">
@@ -28,50 +35,50 @@ export default function Navbar() {
 
         {/* Desktop navigation */}
         <nav className="hidden items-center gap-9 md:flex">
-          <Link href="/" className="text-sm text-foreground hover:text-accent">
-            Home
-          </Link>
-          <Link href="#collections" className="text-sm text-foreground hover:text-accent">
-            Collections
-          </Link>
-          <Link href="#about" className="text-sm text-foreground hover:text-accent">
-            Our Story
-          </Link>
-          <Link href="#contact" className="text-sm text-foreground hover:text-accent">
-            Contact
-          </Link>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm text-foreground transition-colors hover:text-accent"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Desktop actions */}
-        <div className="hidden items-center gap-5 md:flex">
-          <button type="button" aria-label="Search" className="text-primary hover:text-accent">
-            <Search size={19} strokeWidth={1.5} />
-          </button>
+        {/* Desktop shopping bag */}
+        <div className="hidden items-center md:flex">
+          <Link
+            href="/cart"
+            aria-label={`Shopping bag, ${cartCount} items`}
+            className="relative text-primary transition-colors hover:text-accent"
+          >
+            <ShoppingBag size={20} strokeWidth={1.5} />
 
-          <button type="button" aria-label="Shopping bag" className="relative text-primary hover:text-accent">
-            <ShoppingBag size={19} strokeWidth={1.5} />
             {cartCount > 0 && (
               <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] text-white">
                 {cartCount}
               </span>
             )}
-          </button>
+          </Link>
         </div>
 
         {/* Mobile actions */}
-        <div className="flex items-center gap-4 md:hidden">
-          <button type="button" aria-label="Search" className="text-primary">
-            <Search size={20} strokeWidth={1.5} />
-          </button>
-
-          <button type="button" aria-label="Shopping bag" className="relative text-primary">
+        <div className="flex items-center gap-5 md:hidden">
+          <Link
+            href="/cart"
+            aria-label={`Shopping bag, ${cartCount} items`}
+            className="relative text-primary"
+            onClick={closeMenu}
+          >
             <ShoppingBag size={20} strokeWidth={1.5} />
+
             {cartCount > 0 && (
               <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] text-white">
                 {cartCount}
               </span>
             )}
-          </button>
+          </Link>
 
           <button
             type="button"
@@ -88,18 +95,16 @@ export default function Navbar() {
       {menuOpen && (
         <nav className="absolute left-0 top-full w-full border-t border-border bg-background px-6 py-7 shadow-lg md:hidden">
           <div className="flex flex-col gap-6">
-            <Link href="/" onClick={closeMenu} className="text-sm text-primary">
-              Home
-            </Link>
-            <Link href="#collections" onClick={closeMenu} className="text-sm text-primary">
-              Collections
-            </Link>
-            <Link href="#about" onClick={closeMenu} className="text-sm text-primary">
-              Our Story
-            </Link>
-            <Link href="#contact" onClick={closeMenu} className="text-sm text-primary">
-              Contact
-            </Link>
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeMenu}
+                className="text-sm text-primary transition-colors hover:text-accent"
+              >
+                {link.label}
+              </Link>
+            ))}
           </div>
         </nav>
       )}

@@ -1,15 +1,19 @@
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="bg-[#263A32] text-[#F8F5EF]">
+    <footer className="bg-[#263A32] text-[#F8F5EF]">
       <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+
           {/* Brand information */}
           <div>
             <Link href="/" className="inline-block">
-              <h2 className="font-serif text-3xl tracking-[0.18em]">AAROMA</h2>
+              <h2 className="font-serif text-3xl tracking-[0.18em]">
+                AAROMA
+              </h2>
             </Link>
 
             <p className="mt-2 text-[9px] tracking-[0.3em] text-[#D2B989]">
@@ -22,7 +26,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Explore links */}
+          {/* Explore */}
           <div>
             <h3 className="mb-6 text-xs uppercase tracking-[0.2em] text-[#D2B989]">
               Explore
@@ -35,18 +39,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#collections" className="hover:text-white">
-                  Collections
+                <Link href="/collections" className="hover:text-white">
+                  Shop All
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="hover:text-white">
+                <Link href="/about" className="hover:text-white">
                   Our Story
                 </Link>
               </li>
               <li>
-                <Link href="#contact" className="hover:text-white">
-                  Contact
+                <Link href="/contact" className="hover:text-white">
+                  Contact Us
                 </Link>
               </li>
             </ul>
@@ -92,42 +96,12 @@ export default function Footer() {
               Follow our journey as we bring the art of Indian living to life.
             </p>
 
-            <div className="flex flex-wrap gap-3">
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="border border-white/20 px-4 py-2 text-xs tracking-widest transition-colors hover:border-[#D2B989] hover:text-[#D2B989]"
-              >
-                INSTAGRAM
-              </a>
-
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="border border-white/20 px-4 py-2 text-xs tracking-widest transition-colors hover:border-[#D2B989] hover:text-[#D2B989]"
-              >
-                FACEBOOK
-              </a>
-
-              <a
-                href="#"
-                aria-label="YouTube"
-                className="border border-white/20 px-4 py-2 text-xs tracking-widest transition-colors hover:border-[#D2B989] hover:text-[#D2B989]"
-              >
-                YOUTUBE
-              </a>
-
-              <a
-                href="#"
-                aria-label="X"
-                className="border border-white/20 px-4 py-2 text-xs tracking-widest transition-colors hover:border-[#D2B989] hover:text-[#D2B989]"
-              >
-                X
-              </a>
-            </div>
+            <p className="text-xs tracking-wider text-[#D2B989]">
+              SOCIAL CHANNELS COMING SOON
+            </p>
 
             <Link
-              href="#collections"
+              href="/collections"
               className="mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#D2B989] hover:text-white"
             >
               Discover Aaroma
